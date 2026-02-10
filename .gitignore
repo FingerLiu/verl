@@ -128,3 +128,5 @@ logs
 log
 outputs
 .history
+raw_data/track_needle/*.png
+raw_data/track_needle/*.txt

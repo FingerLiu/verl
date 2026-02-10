@@ -90,6 +90,10 @@ def default_compute_score(
         from . import geo3k
 
         res = geo3k.compute_score(solution_str, ground_truth)
+    elif data_source in ["fingerliu/fibsem_mini"]:
+        from . import fibsem_mini
+
+        res = fibsem_mini.compute_score(solution_str, ground_truth, **kwargs)
     elif data_source in [
         "searchR1_nq",
         "searchR1_triviaqa",
