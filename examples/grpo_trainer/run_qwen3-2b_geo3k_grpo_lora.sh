@@ -1,4 +1,6 @@
 set -x
+export HF_HUB_OFFLINE=1
+export TRANSFORMERS_OFFLINE=1
 
 TIMESTAMP=$(date +%Y%m%d.%H%M%S)
 project_name=verl_grpo_example_geo3k
@@ -9,7 +11,6 @@ export TENSORBOARD_DIR=$train_dir/tensorboard_log/
 export VERL_FILE_LOGGER_PATH=$train_dir/metrics.jsonl
 
 NCCL_SOCKET_IFNAME=lo
-export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 
 # OOM safe profile:
 # - lower per-GPU token budget for actor/logprob
