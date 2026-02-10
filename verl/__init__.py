@@ -13,8 +13,30 @@
 # limitations under the License.
 
 import importlib
+import importlib.metadata
 import logging
 import os
+
+# 兼容 flash_attn：部分预编译 wheel 未正确注册元数据，或以 flash-attn 命名，
+# 导致 importlib.metadata.version("flash_attn") 报 PackageNotFoundError
+_orig_metadata_version = importlib.metadata.version
+
+def _version(name):
+    try:
+        return _orig_metadata_version(name)
+    except importlib.metadata.PackageNotFoundError:
+        if name == "flash_attn":
+            try:
+                return _orig_metadata_version("flash-attn")
+            except importlib.metadata.PackageNotFoundError:
+                try:
+                    import flash_attn as _fa
+                    return getattr(_fa, "__version__", "2.8.0")
+                except ImportError:
+                    raise
+        raise
+
+importlib.metadata.version = _version
 
 from packaging.version import parse as parse_version
 
