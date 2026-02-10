@@ -24,6 +24,7 @@ from transformers import (
     AutoConfig,
     AutoModelForCausalLM,
     AutoModelForTokenClassification,
+    AutoModelForVision2Seq,
     GenerationConfig,
 )
 
@@ -212,8 +213,6 @@ class BaseModelMerger(ABC):
                         return AutoModelForImageTextToText
                     else:
                         # transformers < 4.54.0 uses AutoModelForVision2Seq
-                        from transformers import AutoModelForVision2Seq
-
                         return AutoModelForVision2Seq
                 case _:
                     raise NotImplementedError(f"Unknown auto class {auto_class}")
